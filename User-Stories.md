@@ -1,18 +1,24 @@
 # User stories
 
-## As a logged in user:
+## As a logged-in user:
 
 * When visiting any page
   * In the navbar:
     * I can logout
     * I can see my username
 
+* When visiting login (GET /login)
+  * I am redirected to /
+
+* When visiting register (GET /register)
+  * I am redirected to /
+
 * When visiting the homepage (GET /)
   * I can see a link to create a portfolio ( => GET /portfolio/new)
-  * I can see a snippet of leaderboard
+  * I can see a snippet of the leaderboard
   * I can see a link to the leaderboard
   * I can see a list (dropdown or static) of my portfolios
-  * I can see a link to each of my porfolios (To decide: delete option from here or only on select)
+  * I can see a link to each of my portfolios (To decide: delete option from here or only on select)
   * I can see my rank ?
 
 * When creating a portfolio, I can (GET /portfolio/new, POST /portfolio)
@@ -43,9 +49,19 @@
 * When visiting any page
   * I can see a login and register option in navbar ( => GET /login, GET /register)
 
+* When visiting login (GET /login, POST /login)
+  * I can see a login form for email, password
+  * If I unsuccessfully login, I see an error message 
+  * If I successfully login, I am redirected to /
+
+* When visiting register (GET /register, POST /register)
+  * I can see a registration form for email, password, password confirmation
+  * If I unsuccessfully register (invalid email or password), I see an error message 
+  * If I successfully register, I am redirected to / (Or /porfolio/new, or maybe / with a msg leading to make a new porfolio)
+
 * When visiting the homepage (GET /)
   * I can see a list (ex. dropdown, sidebar) of available stocks
-  * When I select stock, I can see it's value, history (Stretch: popularity?)
+  * When I select stock, I can see its value, history (Stretch: popularity?)
   * I can see a link to the stock (=> GET /stock/id)
   * I can see leaderboard (top few, smaller, with link to /leaderboard)
 
