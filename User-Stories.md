@@ -57,4 +57,4 @@
 * When visiting the leaderboard (GET /leaderboard)
   * I can view a trading leaderboard of the most successful portfolios
   * (Stretch: All the graph options)
-  * (Stretch: I can view a location graph of who is doing best in my area)
+  * (Stretch: I can view a location graph of who is doing best in my area (deck.gl))
