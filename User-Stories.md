@@ -54,6 +54,11 @@
   * I can see the popularity
   * (Stretch: link to analytics /stock/id/data)
 
+* When visiting all stocks (GET /stock)
+  * I can see a list of all tradable stocks
+  * I can see the stocks most recent values
+  * I can click a link to any one stock ( => /stock/id)
+
 * When visiting the leaderboard (GET /leaderboard)
   * I can view a trading leaderboard of the most successful portfolios
   * (Stretch: All the graph options)
