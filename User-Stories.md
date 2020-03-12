@@ -55,7 +55,7 @@
   * If I successfully login, I am redirected to /
 
 * When visiting register (GET /register, POST /register)
-  * I can see a registration form for email, password, password confirmation
+  * I can see a registration form for email, name, password, password confirmation
   * If I unsuccessfully register (invalid email or password), I see an error message 
   * If I successfully register, I am redirected to / (Or /porfolio/new, or maybe / with a msg leading to make a new porfolio)
 
