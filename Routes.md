@@ -19,6 +19,9 @@ _Notes_
 * /stock/id  
   * data: `{username, stock: {symbol, currentValue, history: [{date, value}]}}`
 
+* /portfolio
+  * data: `{username, portfolios: [{name, value, stocks: [{symbol, value}]}]}`
+
 * /portfolio/id  
   * data: `{username, portfolioCapital, portfolioPerformance: [{date, performance}], userStocks: [{symbol, currentvalue, stockPerformance}], stocks: [{symbol, value}]}`
 * /portfolio/new
@@ -38,5 +41,9 @@ _Notes_
 **PUT**
 * /portfolio
   * data: `{stocksPurchased: [{symbol, quantity}], stocksSold: [{symbol, quantity}]}`
+
+**DELETE**
+* /portfolio/id
+  * data: `{}`
 
 
