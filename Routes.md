@@ -24,14 +24,21 @@ _Notes_
   * data: `{username, portfolios: [{name, value, stocks: [{symbol, value}]}]}`
 
 * /portfolio/id  
-  * data: `{username, portfolioCapital, portfolioPerformance: [{date, performance}], userStocks: [{symbol, currentvalue, stockPerformance}], stocks: [{symbol, value}]}`
+  * data: `{username, portfolioCapital, portfolioPerformance: [{date, performance}], userStocks: [{symbol, currentvalue, stockPerformance}]}`
+
+* /portfolio/id/transaction
+  * data `{username, portfolioCapital, stocks: [{symbol, value}]}`
+
 * /portfolio/new
   * data: `{username, initialCapital}`
 
 **POST**
 
 * /portfolio
-  * data: `{stocks: [{symbol, quantity}]}`
+  * data: `{name}`
+
+* /portfolio/id/transaction
+  * data: `{stock: {symbol, value}, quantity}`
 
 * /login
   * data: `{email, password}`
