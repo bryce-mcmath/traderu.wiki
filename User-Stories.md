@@ -42,9 +42,24 @@
     * I can see it's price (Stretch: I can see it's price history?)
     * I have a form to increase amount I am buying. 
     * I cannot increase stocks to be worth more than my free money
-    * I have a buy and cancel button. (Buy => POST /portfolio/id with ajax)
+    * I have a buy and cancel button. (Buy => POST /portfolio/id with fetch/axios)
 
-## As any user: 
+* When visiting a stock (GET /stock/id)
+  * I can see the stocks name, value, history
+  * I can see the popularity
+  * (Stretch: link to analytics /stock/id/data)
+
+* When visiting all stocks (GET /stock)
+  * I can see a list of all tradable stocks
+  * I can see the stocks most recent values
+  * I can click a link to any one stock ( => /stock/id)
+
+* When visiting the leaderboard (GET /leaderboard)
+  * I can view a trading leaderboard of the most successful portfolios
+  * (Stretch: All the graph options)
+  * (Stretch: I can view a location graph of who is doing best in my area (deck.gl))
+
+## As a logged-out user: 
 
 * When visiting any page
   * I can see a login and register option in navbar ( => GET /login, GET /register)
