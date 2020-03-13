@@ -86,7 +86,7 @@
 
 * When viewing a stock (clicking a stock from stocks view/ transaction graph click)
   * I can see the stocks name, value, history
-  * I can see the popularity ? (stretch)
+  * I can see the popularity? (stretch)
 
 * When viewing all stocks (from info page)
   * I can see a list of all tradable stocks
@@ -94,7 +94,7 @@
   * I can click on any one stock to open more info (same page)
   * I can search for stocks (stretch)
 
-* When visiting the leaderboard (GET /leaderboard)
+* When visiting the  leaderboard (GET /leaderboard)
   * I can view a trading leaderboard of the most successful portfolios (stretch: public only)
   * (Stretch: All the graph options)
   * (Stretch: I can view a location graph of who is doing best in my area (deck.gl))
