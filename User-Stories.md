@@ -3,94 +3,98 @@
 ## As a logged-in user:
 
 * When visiting any page
-  * In the navbar:
+  * In the navdrawer:
     * I can logout
     * I can see my username
+    * I can see portfolio link
+    * I can see transaction link
+    * I can see leaderboard link
+    * I can see settings link (stretch)
+  * At the bottom of screen
+    * I can see an info button (link to /)
+    * I can see a transaction button
+    * I can see a portfolio button
+    * I can see a leaderboard button
 
-* When visiting login (GET /login)
-  * I am redirected to /
+* When visiting root (GET /)
+  * I can see an about/info static page
+  * In the flow of the page, I can click a view stocks button
+  * In the flow of the page, I can click a signup button
+  * When I click to view stocks, a side view slides in of all stocks
 
-* When visiting register (GET /register)
-  * I am redirected to /
+* When creating a portfolio, I can (POST /portfolio)
+  * I can see a form in a modal
+  * I can enter a portfolio name
+  * I can choose to make it public or private (stretch)
+  * When I create the portfolio, I am redirected to /portfolio/id
 
-* When visiting the homepage (GET /)
-  * I can see a link to create a portfolio ( => GET /portfolio/new)
-  * I can see a snippet of the leaderboard
-  * I can see a link to the leaderboard
-  * I can see a list (dropdown or static) of my portfolios
-  * I can see a link to each of my portfolios (To decide: delete option from here or only on select)
-  * I can see my rank ?
+* When making a transaction (GET /portfolio/id/transaction)
+  * I can search for stocks (autocomplete stock name)
+  * I can see a graph of the selected stock
+  * I can see the price of the selected stock
+  * I can set the quantity to buy of the selected stock
+  * I can see the total price of the quantity of stock I have selected
+  * I can place an order
+  * I can see my available funds
+  * When I on the stock graph, a side view slides with more information on the stock
+  * I can select price type (stretch)
+  * I can select a limit amount (stretch)
+  * I can select duration (stretch)
 
-* When creating a portfolio, I can (GET /portfolio/new, POST /portfolio)
-  * add up to 10 stocks
-  * see the stock price, and link to stock info (/stock/id)
-  * specify the amount of each stock
-  * cancel creation
-  * see how much money is left after each added stock
-  * See an error message if buying more than my current money
+* when visiting my portfolios, (GET /portfolios)
+  * I can see up to two graphs of my portfolios
+  * I can click a slider to set a portfolio to active/inactive
+  * I can click a link on each portfolio to /portfolios/id
  
-* when visiting a portfolio, (GET /portfolio/id, POST /portfolio/id)
-  * I can see my total free money available, starting date
-  * I can see stocks in my portfolio, with amounts and worth listed for each
-  * I can see my portfolios value, starting value, (Stretch: and value over time)
-  * I can see a list (ex. dropdown, sidebar) of available stocks
-  * I can select a stock to purchase
-  * I can enter a time range, and see the portfolios performance over that period. 
+* when visiting any portfolio, (GET /portfolios/id, POST /portfolios/id)
+  * I can see a graph of the portfolios value over time
   * (Stretch: I can click on an analyze button, and see all the graphing and data options. Maybe new route /portfolio/id/data)
-  * I can delete any portfolio (DELETE /portfolio/id)
-  * When I have selected a stock, 
-    * I can see it's price (Stretch: I can see it's price history?)
-    * I have a form to increase amount I am buying. 
-    * I cannot increase stocks to be worth more than my free money
-    * I have a buy and cancel button. (Buy => POST /portfolio/id with fetch/axios)
+  * I can see leaderboard stats
+  * I can see a breakdown of stocks in the portfolio
 
-* When visiting a stock (GET /stock/id)
-  * I can see the stocks name, value, history
-  * I can see the popularity
-  * (Stretch: link to analytics /stock/id/data)
-
-* When visiting all stocks (GET /stock)
-  * I can see a list of all tradable stocks
-  * I can see the stocks most recent values
-  * I can click a link to any one stock ( => /stock/id)
+* when visiting a portfolio I own, (GET /portfolios/id, POST /portfolios/id)
+  * I can see a graph of the portfolios value over time
+  * (Stretch: I can click on an analyze button, and see all the graphing and data options. Maybe new route /portfolio/id/data)
+  * I can see leaderboard stats
+  * I can see a breakdown of stocks in the portfolio (over time and current)
+  * I can delete the portfolio (DELETE /portfolio/id)
+  * I can see a public or private slider (stretch)
+  * I can switch portfolios (stretch)
 
 * When visiting the leaderboard (GET /leaderboard)
-  * I can view a trading leaderboard of the most successful portfolios
+  * I can view a trading leaderboard of the most successful portfolios (stretch: only public)
   * (Stretch: All the graph options)
   * (Stretch: I can view a location graph of who is doing best in my area (deck.gl))
 
 ## As a logged-out user: 
 
 * When visiting any page
-  * I can see a login and register option in navbar ( => GET /login, GET /register)
+  * In the navbar
+    * I can see a register button
+    * I can see a login button
+    * I can see a leaderboard button
 
-* When visiting login (GET /login, POST /login)
-  * I can see a login form for email, password
+* When I click login
+  * I can see a login form for email, password, name in a modal
   * If I unsuccessfully login, I see an error message 
-  * If I successfully login, I am redirected to /
+  * If I successfully login, I am redirected to /portfolios
 
-* When visiting register (GET /register, POST /register)
+* When I click register 
   * I can see a registration form for email, name, password, password confirmation
   * If I unsuccessfully register (invalid email or password), I see an error message 
-  * If I successfully register, I am redirected to / (Or /porfolio/new, or maybe / with a msg leading to make a new porfolio)
+  * If I successfully register, I am redirected to /portfolios
 
-* When visiting the homepage (GET /)
-  * I can see a list (ex. dropdown, sidebar) of available stocks
-  * When I select stock, I can see its value, history (Stretch: popularity?)
-  * I can see a link to the stock (=> GET /stock/id)
-  * I can see leaderboard (top few, smaller, with link to /leaderboard)
-
-* When visiting a stock (GET /stock/id)
+* When viewing a stock (clicking a stock from stocks view/ transaction graph click)
   * I can see the stocks name, value, history
-  * I can see the popularity
-  * (Stretch: link to analytics /stock/id/data)
+  * I can see the popularity ? (stretch)
 
-* When visiting all stocks (GET /stock)
+* When viewing all stocks (from info page)
   * I can see a list of all tradable stocks
-  * I can see the stocks most recent values
-  * I can click a link to any one stock ( => /stock/id)
+  * I can see the stocks most recent value
+  * I can click on any one stock to open more info (same page)
+  * I can search for stocks (stretch)
 
 * When visiting the leaderboard (GET /leaderboard)
-  * I can view a trading leaderboard of the most successful portfolios
+  * I can view a trading leaderboard of the most successful portfolios (stretch: public only)
   * (Stretch: All the graph options)
   * (Stretch: I can view a location graph of who is doing best in my area (deck.gl))
