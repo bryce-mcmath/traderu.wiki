@@ -12,13 +12,13 @@ _Notes_
   * data: `{stocks: [{name, currentValue}]}`
 
 * /leaderboard  
-  * data: `{username, leaders: {username, portfolioName, performance}}`
+  * data: `{leaders: {username, portfolioName, performance}}`
 
 * /portfolios
-  * data: `{username, portfolios: [{name, value, stocks: [{symbol, value}]}]}`
+  * data: `{portfolios: [{name, value, stocks: [{symbol, value}]}]}`
 
 * /portfolios/id  _Note: we should use intraday, daily, weekly in request body for correct time interval_
-  * data: `{username, portfolioCapital, portfolioPerformance: [{date, performance}], userStocks: [{symbol, currentvalue, stockPerformance}]}`
+  * data: `{username, portfolioCapital, portfolioPerformance: [{date, value}], userStocks: [{symbol, currentvalue, stockPerformance}]}`
 
 * /portfolios/id/transaction 
   * data `{username, portfolioCapital, stock: [{name, time, value}]}`
