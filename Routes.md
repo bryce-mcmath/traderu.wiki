@@ -6,39 +6,57 @@ _Notes_
 **GET**
 
 * / 
-  * data: `{username}`
+  * sent data: `{session info}`
+  * return data: `{user}`
 
 * /stocks _Note: not a router view, just the API call for getting fetch request of stock data_
-  * data: `{stocks: [{name, currentValue}]}`
+  * return data: `{stocks: [{symbol, name, currentValue}]}`
+
+* /stocks/:symbol
+  * return data: `{symbol, name, history: [{date, price}], currentValue}`
 
 * /leaderboard  
-  * data: `{leaders: {username, portfolioName, performance}}`
+  * sent data: {portfolio_id}
+  * return data: `{leaders: [{username, portfolioName, performance}]}`
+  _Note: If portfolio\_id then `leaders` is only that portfolio and the ones directly above and below it_
 
 * /portfolios
-  * data: `{portfolios: [{name, value, stocks: [{symbol, value}]}]}`
+  * sent data: session
+  * return data: `{portfolios: [{portfolio_id, name, value, stocks: [{symbol, value}]}]}`
 
-* /portfolios/id  _Note: we should use intraday, daily, weekly in request body for correct time interval_
-  * data: `{username, portfolioCapital, portfolioPerformance: [{date, value}], userStocks: [{symbol, currentvalue, stockPerformance}]}`
+* /portfolios/id
+  * sent data: `{interval}` + session
+  * return data: `{portfolioValue, portfolioCash, portfolioPerformance: [{date, value}], userStocks: [{symbol, currentValue, stockPerformance}]}` 
+  * SANKEY?????
 
-* /portfolios/id/transaction 
-  * data `{username, portfolioCapital, stock: [{name, time, value}]}`
+* /portfolios/:id/stock-transaction 
+  * sent data: session
+  * return data if !loggedIn: status: 403 etc.
+_Note: use stocks/:symbol axios call when user searches for a stock_
 
 **POST**
 
 * /portfolios
-  * data: `{name}`
+  * sent data: `{name}` + session
+  * return data: `{}`
 
-* /portfolios/id/transaction _Note: action => buy, sell, etc._
-  * data: `{stock: {symbol, value}, quantity, action}`
+* /portfolios/:id/stock-transaction _Note: action => buy, sell, etc._
+  * sent data: `{stock: {symbol, price}, quantity, action}`
+  * return data: success or failure status code with msg
 
 * /login
-  * data: `{email, password}`
+  * sent data: `{email, password}`
+  * return data: `{user}` or failure msg and status code
 
 * /register
   * data: `{email, name, password}`
+  * return data: `{user}` or failure msg and status code
 
 **DELETE**
-* /portfolios/id
-  * data: `{}`
+* /portfolios/:id
+  * sent data: session
+  * data: success or failure code and msg
 
-
+* /me
+  * sent data: session
+  * data: success or failure code and msg
