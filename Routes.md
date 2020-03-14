@@ -6,49 +6,36 @@ _Notes_
 **GET**
 
 * / 
-  * data: `{username, leaders: {username, performance, portfolio: [{name, stocks: []}, userRank?, stocks: [{symbol, value}]}`
-* /login  
-  * data: `{}`
-* /register 
-  * data: `{}`
+  * data: `{username}`
+
+* /stocks _Note: not a router view, just the API call for getting fetch request of stock data_
+  * data: `{stocks: [{name, currentValue}]}`
 
 * /leaderboard  
-  * data: `{username, leaders: {username, +/- score}}`
-
-* /stock  
-  * data: `{username, stocks: [{symbol, value}]}`
-* /stock/id  
-  * data: `{username, stock: {symbol, currentValue, history: [{date, value}]}}`
+  * data: `{username, leaders: {username, portfolioName, performance}}`
 
 * /portfolio
   * data: `{username, portfolios: [{name, value, stocks: [{symbol, value}]}]}`
 
-* /portfolio/id  
+* /portfolio/id  _Note: we should use intraday, daily, weekly in request body for correct time interval_
   * data: `{username, portfolioCapital, portfolioPerformance: [{date, performance}], userStocks: [{symbol, currentvalue, stockPerformance}]}`
 
-* /portfolio/id/transaction
-  * data `{username, portfolioCapital, stocks: [{symbol, value}]}`
-
-* /portfolio/new
-  * data: `{username, initialCapital}`
+* /portfolio/id/transaction 
+  * data `{username, portfolioCapital, stock: [{name, time, value}]}`
 
 **POST**
 
 * /portfolio
   * data: `{name}`
 
-* /portfolio/id/transaction
-  * data: `{stock: {symbol, value}, quantity}`
+* /portfolio/id/transaction _Note: action => buy, sell, etc._
+  * data: `{stock: {symbol, value}, quantity, action}`
 
 * /login
   * data: `{email, password}`
 
 * /register
   * data: `{email, name, password}`
-
-**PUT**
-* /portfolio
-  * data: `{stocksPurchased: [{symbol, quantity}], stocksSold: [{symbol, quantity}]}`
 
 **DELETE**
 * /portfolio/id
