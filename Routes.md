@@ -14,21 +14,21 @@ _Notes_
 * /leaderboard  
   * data: `{username, leaders: {username, portfolioName, performance}}`
 
-* /portfolio
+* /portfolios
   * data: `{username, portfolios: [{name, value, stocks: [{symbol, value}]}]}`
 
-* /portfolio/id  _Note: we should use intraday, daily, weekly in request body for correct time interval_
+* /portfolios/id  _Note: we should use intraday, daily, weekly in request body for correct time interval_
   * data: `{username, portfolioCapital, portfolioPerformance: [{date, performance}], userStocks: [{symbol, currentvalue, stockPerformance}]}`
 
-* /portfolio/id/transaction 
+* /portfolios/id/transaction 
   * data `{username, portfolioCapital, stock: [{name, time, value}]}`
 
 **POST**
 
-* /portfolio
+* /portfolios
   * data: `{name}`
 
-* /portfolio/id/transaction _Note: action => buy, sell, etc._
+* /portfolios/id/transaction _Note: action => buy, sell, etc._
   * data: `{stock: {symbol, value}, quantity, action}`
 
 * /login
@@ -38,7 +38,7 @@ _Notes_
   * data: `{email, name, password}`
 
 **DELETE**
-* /portfolio/id
+* /portfolios/id
   * data: `{}`
 
 
