@@ -31,7 +31,8 @@ _Notes_
 
 * /portfolios/:id/stock-transaction 
   * sent data: session
-  * return data if !loggedIn: status: 403 etc.
+  * return data: if !loggedIn: status: 403 etc.
+
 _Note: use stocks/:symbol axios call when user searches for a stock_
 
 **POST**
@@ -55,8 +56,8 @@ _Note: use stocks/:symbol axios call when user searches for a stock_
 **DELETE**
 * /portfolios/:id
   * sent data: session
-  * data: success or failure code and msg
+  * return data: success or failure code and msg
 
 * /me (stretch - delete entire account)
   * sent data: session
-  * data: success or failure code and msg
+  * return data: success or failure code and msg
