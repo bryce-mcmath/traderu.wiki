@@ -1,16 +1,18 @@
 _Notes_
-* performance refers to the +/- earnings of the user/portfolio/stock_
+* performance refers to the +/- earnings of the user/portfolio/stock
 * (stretch) Could add a /portfolio/id/history route to show all transactions under that portfolio
 * ? following a value means maybe/optional
 
-**GET**
+## GET
 
 * / 
   * sent data: `{session info}`
   * return data: `{user}`
 
-* /stocks _Note: not a router view, just the API call for getting fetch request of stock data_
+* /stocks
   * return data: `{stocks: [{symbol, name, currentValue}]}`
+
+**Note: also need a performance indicator in this return data**
 
 * /stocks/:symbol
   * return data: `{symbol, name, history: [{date, price}], currentValue}`
@@ -18,7 +20,8 @@ _Notes_
 * /leaderboard  
   * sent data: {portfolio_id}
   * return data: `{leaders: [{username, portfolioName, performance}]}`
-  _Note: If portfolio\_id then `leaders` is only that portfolio and the ones directly above and below it_
+  
+**Note: If portfolio\_id then `leaders` is only that portfolio and the ones directly above and below it**
 
 * /portfolios
   * sent data: session
@@ -27,15 +30,15 @@ _Notes_
 * /portfolios/id
   * sent data: `{interval}` + session
   * return data: `{portfolioValue, portfolioCash, portfolioPerformance: [{date, value}], userStocks: [{symbol, currentValue, stockPerformance}]}` 
-  * SANKEY?????
+  * Data for cool Sankey???
 
 * /portfolios/:id/stock-transaction 
   * sent data: session
   * return data: if !loggedIn: status: 403 etc.
 
-_Note: use stocks/:symbol axios call when user searches for a stock_
+**Note: use stocks/:symbol axios call when user searches for a stock**
 
-**POST**
+## POST
 
 * /portfolios
   * sent data: `{name}` + session
@@ -53,7 +56,7 @@ _Note: use stocks/:symbol axios call when user searches for a stock_
   * data: `{email, name, password}`
   * return data: `{user}` or failure msg and status code
 
-**DELETE**
+## DELETE
 * /portfolios/:id
   * sent data: session
   * return data: success or failure code and msg
