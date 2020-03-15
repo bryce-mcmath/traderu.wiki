@@ -1,1 +1,1 @@
-Welcome to the traderu wiki!
+Welcome to the TraderU Wiki!
