@@ -10,18 +10,18 @@
   * return data: `{user}`
 
 * /stocks
-  * return data: `{stocks: [{symbol, name, currentValue}]}`
-
-**Note: also need a performance indicator in this return data ^**
+  * return data: `{stocks: [{symbol, name, currentValue, performance}]}`
 
 * /stocks/:symbol
   * return data: `{symbol, name, history: [{date, price}], currentValue}`
 
-* /leaderboard  
-  * sent data: {portfolio_id}
-  * return data: `{leaders: [{username, portfolioName, performance}]}`
+* /leaderboard
+  * return data: `{rankings: [{username, portfolioName, performance}]}`
   
-**Note: If portfolio\_id then `leaders` is only that portfolio and the ones directly above and below it ^**
+* /leaderboard/:portfolio_id
+  * return data: `{rankings: [{username, portfolioName, performance}]}`
+
+**Note: `rankings` is only the ranking of the corresponding portfolio and the ones immediately above and below it ^**
 
 * /portfolios
   * sent data: session
