@@ -1,4 +1,4 @@
-_Notes_
+**General Notes**
 * performance refers to the +/- earnings of the user/portfolio/stock
 * (stretch) Could add a /portfolio/id/history route to show all transactions under that portfolio
 * ? following a value means maybe/optional
