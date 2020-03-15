@@ -57,6 +57,6 @@ _Note: use stocks/:symbol axios call when user searches for a stock_
   * sent data: session
   * data: success or failure code and msg
 
-* /me
+* /me (stretch - delete entire account)
   * sent data: session
   * data: success or failure code and msg
