@@ -32,10 +32,6 @@
   * return data: `{portfolioValue, portfolioCash, portfolioPerformance: [{date, value}], userStocks: [{symbol, currentValue, stockPerformance}]}` 
   * Data for cool Sankey???
 
-* /portfolios/:id/stock-transaction 
-  * sent data: session
-  * return data: if !loggedIn: status: 403 etc.
-
 **Note: use stocks/:symbol axios call when user searches for a stock ^**
 
 ## POST
