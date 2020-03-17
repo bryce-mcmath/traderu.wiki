@@ -37,19 +37,19 @@
 ## POST
 
 * /portfolios
-  * sent data: `{name}` + session
+  * sent data: `{portfolioName}` + session
   * return data: `{}`
 
-* /portfolios/:id/stock-transaction _Note: action => buy, sell, etc._
-  * sent data: `{stock: {symbol, price}, quantity, action}`
+* /portfolios/:id/stock-transaction _Note: type => buy, sell, etc._
+  * sent data: `{stock: {symbol, price}, quantity, type}`
   * return data: success or failure status code with msg
-
+ 
 * /login
   * sent data: `{email, password}`
   * return data: `{user}` or failure msg and status code
 
 * /register
-  * data: `{email, name, password}`
+  * data: `{email, name, password, location: {lat: 23.214, long: 211.231}, }`
   * return data: `{user}` or failure msg and status code
 
 ## DELETE
